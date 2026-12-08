@@ -129,8 +129,11 @@ body.bg-off .src .pulse{ display:block; }
 <script>
 "use strict";
 /* ================= data ================= */
-var SNAP = { fetchedAt: "…", queueFolderId: "16c0Hz-0j1k8ZdS3aQvj2fsn5JUzUBZzH", archiveFolderId: "1LnWIitZTs8E3DfdpXzcQMlkCi02ruZm7", innovatorFolderId: "1e6MLAlXUF_WPG6qTtXXPGN78UWvG4TEI", items: [], innovator: [] };
-var DEFAULT_INNOVATOR_FOLDER = "1e6MLAlXUF_WPG6qTtXXPGN78UWvG4TEI";
+/* the folder ids start empty: the live /api/queue response (or the
+   built-in snapshot fallback) fills them in on boot — the page holds no
+   second hardcoded copy of the server's folder ids. a fork that points
+   the api at its own folders needs no change here. */
+var SNAP = { fetchedAt: "…", queueFolderId: "", archiveFolderId: "", innovatorFolderId: "", items: [], innovator: [] };
 /* setup persistence: only public identifiers (oauth client id + folder ids) are
    saved, so sign-in can be silent after the first consent. tokens never persist. */
 var store = {
@@ -596,7 +599,7 @@ $("setupToggle").addEventListener("click", function () {
   p.hidden = !open; $("setupToggle").setAttribute("aria-expanded", String(open));
 });
 $("folderId").value = store.get("aq_queue_folder") || SNAP.queueFolderId;
-$("innovFolderId").value = store.get("aq_innovator_folder") || SNAP.innovatorFolderId || DEFAULT_INNOVATOR_FOLDER;
+$("innovFolderId").value = store.get("aq_innovator_folder") || SNAP.innovatorFolderId;
 if (store.get("aq_client_id")) $("clientId").value = store.get("aq_client_id");
 $("forgetBtn").addEventListener("click", function () {
   store.del("aq_client_id"); store.del("aq_queue_folder"); store.del("aq_innovator_folder");
@@ -661,7 +664,7 @@ function loadLive() {
   setupErr("");
   state.viaApi = false;
   $("connectBtn").textContent = "loading…"; $("connectBtn").disabled = true;
-  var innovId = $("innovFolderId").value.trim() || DEFAULT_INNOVATOR_FOLDER;
+  var innovId = $("innovFolderId").value.trim() || SNAP.innovatorFolderId;
   var innovP = fetchFolderLogs(innovId).catch(function () { return null; });
   var queueP = listChildren(folderId).then(function (children) {
     var archive = null;
