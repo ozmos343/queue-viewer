@@ -15,12 +15,15 @@
 //
 // env: GOOGLE_SERVICE_ACCOUNT_JSON (the service account key json, whole file as one value)
 //      BLOB_READ_WRITE_TOKEN (auto-provisioned when a blob store is connected to the project)
+//      QUEUE_FOLDER_ID / ARCHIVE_FOLDER_ID / INNOVATOR_FOLDER_ID (the three
+//      drive folders to read; each defaults to oz's folder, so a fork sets
+//      all three to point the viewer at its own queue)
 const { put, head } = require('@vercel/blob');
 const { createSign } = require('crypto');
 
-const QUEUE_FOLDER = '16c0Hz-0j1k8ZdS3aQvj2fsn5JUzUBZzH';
-const ARCHIVE_FOLDER = '1LnWIitZTs8E3DfdpXzcQMlkCi02ruZm7';
-const INNOVATOR_FOLDER = '1e6MLAlXUF_WPG6qTtXXPGN78UWvG4TEI';
+const QUEUE_FOLDER = process.env.QUEUE_FOLDER_ID || '16c0Hz-0j1k8ZdS3aQvj2fsn5JUzUBZzH';
+const ARCHIVE_FOLDER = process.env.ARCHIVE_FOLDER_ID || '1LnWIitZTs8E3DfdpXzcQMlkCi02ruZm7';
+const INNOVATOR_FOLDER = process.env.INNOVATOR_FOLDER_ID || '1e6MLAlXUF_WPG6qTtXXPGN78UWvG4TEI';
 const SNAPSHOT_PATH = 'queue/snapshot.json';
 // index/README are folder furniture, not queue items — the card's snapshot
 // excludes them. pending-approvals.md and the discourse- files ARE items
