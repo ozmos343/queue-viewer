@@ -23,8 +23,11 @@ Also refreshes assets/queue-snapshot.json (the built-in fallback the live
 page uses when /api/queue fails) with the same live payload, in the exact
 SNAP shape the page expects.
 
-Run:  curl -s https://queue.casuconsulto.click/api/queue -o /tmp/live-queue.json
+Run:  curl -s "${QUEUE_VIEWER_API_URL:-https://queue.casuconsulto.click/api/queue}" -o /tmp/live-queue.json
        python3 build-snapshot.py /tmp/live-queue.json
+
+(QUEUE_VIEWER_API_URL points the snapshot build at another deploy's api;
+the default is the live site's own api.)
 """
 import html
 import json
