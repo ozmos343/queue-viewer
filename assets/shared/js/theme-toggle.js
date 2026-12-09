@@ -18,7 +18,7 @@
   btn.addEventListener("click", function(){
     var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
-    try { window.localStorage.setItem((document.currentScript && document.currentScript.getAttribute("data-storage-key")) || window.DIRECTION04_THEME_KEY || "casuconsulto-theme", next); } catch(e){}
+    try { window.localStorage.setItem((document.currentScript && document.currentScript.getAttribute("data-storage-key")) || window.DIRECTION04_THEME_KEY || (window.SITE_CONFIG && window.SITE_CONFIG.themeKey) || "casuconsulto-theme", next); } catch(e){}
     sync();
   });
   sync();

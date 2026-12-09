@@ -36,11 +36,33 @@ override, not a default.
 `curl -s "${QUEUE_VIEWER_API_URL:-https://queue.casuconsulto.click/api/queue}" -o /tmp/live-queue.json`,
 then `python3 build-snapshot.py /tmp/live-queue.json`.
 
+### site config (theme key, hub url, site url)
+
+one shared site config, `assets/shared/js/site-config.js`, holds the
+three values that tie this site to oz's setup — a fork changes them
+there and nowhere else:
+
+- `themeKey` — the localStorage key the theme toggle and the head
+  bootstrap use. default `"casuconsulto-theme"`, shared with the other
+  explorer/reader sites so the theme choice follows the reader across
+  them. the toggle also honors a `data-storage-key` attribute on its
+  `<script>` tag and `window.DIRECTION04_THEME_KEY`, in that order,
+  before `SITE_CONFIG.themeKey`.
+- `hubUrl` — the projects hub this site belongs to.
+  default `https://casuconsulto.click`. (this repo has no hub link in
+  its pages; the value is kept so the config shape matches the other
+  explorer/reader sites.)
+- `siteUrl` — this site's own canonical url.
+  default `https://queue.casuconsulto.click`.
+
 ## deploy
 
 static site, no build step. from this directory:
 
-    vercel deploy --prod --yes --scope ozmos
+    vercel deploy --prod --yes --scope ${VERCEL_SCOPE:-ozmos}
+
+`VERCEL_SCOPE` — the vercel scope in the deploy line above
+(default `ozmos`).
 
 a fresh clone needs `vercel link` first (the `.vercel/` linkage is
 per-machine state and is not committed).
